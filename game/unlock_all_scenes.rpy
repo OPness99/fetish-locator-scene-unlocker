@@ -18,21 +18,15 @@ init 9999 python:
     renpy.seen_image = _always_true
     renpy.seen_label = _always_true
 
-    # 3) Unlock all endings in the endings screen (code/screens/endings.rpy).
-    #    check_ending_lock() checks persistent.reached_eXX for each ending.
-    #    get_has_ending() checks persistent.has_eXX for each ending.
-    #    finished_eXX is also set for completion tracking.
-    for _n in range(1, 19):
-        _num = f"{_n:02d}"
-        try:
-            setattr(store.persistent, f"reached_e{_num}", True)
-        except Exception:
-            pass
-        try:
-            setattr(store.persistent, f"has_e{_num}", True)
-        except Exception:
-            pass
-        try:
-            setattr(store.persistent, f"finished_e{_num}", True)
-        except Exception:
-            pass
+    # 3) Override endings functions to always unlock everything.
+    #    check_ending_lock() at code/functions.rpy:18 — gates ending visibility
+    #    in the Endings menu (fl_endings screen at code/screens/endings.rpy).
+    #    get_has_ending() at code/functions.rpy:10 — gates the Play button.
+    try:
+        store.check_ending_lock = lambda *a, **kw: True
+    except Exception:
+        pass
+    try:
+        store.get_has_ending = lambda *a, **kw: True
+    except Exception:
+        pass
