@@ -29,5 +29,7 @@ init 9999 python:
             _bl = _obj.button_list
         except Exception:
             continue
+        if not _bl:
+            continue
         for _btn in _bl:
             _btn.check_unlock = lambda *a, **kw: True
