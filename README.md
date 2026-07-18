@@ -30,7 +30,11 @@ Delete `unlock_all_scenes.rpy` from the `game` folder.
 
 ## How It Works
 
-The mod is a single Ren'Py script that runs at init priority 9999, after all game scripts are loaded. It overrides the gallery unlock check functions (`is_gallery_slot_unlocked`, `renpy.seen_image`, `renpy.seen_label`) to always return True, making all gallery content accessible without needing to play through the game.
+The mod is a single Ren'Py script that runs at init priority 9999, after all game scripts are loaded. It:
+
+- Overrides `is_gallery_slot_unlocked` to always return True (unlocks all gallery scenes, CGs, and extras)
+- Overrides `renpy.seen_image` and `renpy.seen_label` to always return True (marks all content as "seen")
+- Sets all `persistent.reached_eXX` and `persistent.has_eXX` flags to True (unlocks all 18 endings in the Endings menu)
 
 No game files are modified.
 
