@@ -1,0 +1,16 @@
+INSTALLATION
+============
+
+1. Copy the file "unlock_all_scenes.rpy" into your game directory:
+
+   Steam:
+     Steam\steamapps\common\Fetish Locator Week Three\game\
+
+   GOG:
+     GOG Games\Fetish Locator Week Three\game\
+
+2. Launch the game. All scenes, CGs, extras, and endings should now be unlocked.
+
+UNINSTALLATION
+==============
+Delete "unlock_all_scenes.rpy" from the game folder.
