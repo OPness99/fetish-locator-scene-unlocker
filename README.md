@@ -34,6 +34,10 @@ The mod is a single Ren'Py script that runs at init priority 9999, after all gam
 
 No game files are modified.
 
+## Troubleshooting
+
+If the game crashes on startup after installing the mod, try deleting any `.rpyc` cache files from the `game` folder (e.g. `unlock_all_scenes.rpyc`) and the `cache` folder inside your Ren'Py app data directory (`%APPDATA%\RenPy\FetishLocator-Week3\cache`).
+
 ## Notes
 
 - The mod runs silently on startup with no popups or notifications.
