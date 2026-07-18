@@ -17,10 +17,17 @@ init 9999 python:
     renpy.seen_image = lambda *a, **kw: True
     renpy.seen_label = lambda *a, **kw: True
 
-    # 3) Walk every Gallery object in the store and force all its
-    #    buttons to report as unlocked.
+    # 3) Find Gallery objects in the store and force their buttons
+    #    to report as unlocked. We skip objects that raise on attribute
+    #    access (Ren'Py store objects like 'config' throw exceptions).
     for _name in list(dir(store)):
-        _obj = getattr(store, _name, None)
-        if hasattr(_obj, 'buttons') and hasattr(_obj, 'button_list'):
-            for _btn in _obj.button_list:
-                _btn.check_unlock = lambda *a, **kw: True
+        try:
+            _obj = getattr(store, _name)
+        except Exception:
+            continue
+        try:
+            _bl = _obj.button_list
+        except Exception:
+            continue
+        for _btn in _bl:
+            _btn.check_unlock = lambda *a, **kw: True
